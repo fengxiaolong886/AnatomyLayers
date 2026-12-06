@@ -43,3 +43,25 @@ next-env.d.ts
 /work/
 /release-assets/
 *.tsbuildinfo
+
+# Local runtime and tooling artifacts
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.key
+*.pfx
+*.p12
+/.cache/
+/.vite/
+/.vite-temp/
+/.npm/
+/playwright-report/
+/test-results/
+/tmp/
+/temp/
+__pycache__/
+*.py[cod]

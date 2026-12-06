@@ -901,7 +901,7 @@ export default function Home() {
             onClick={() =>
               setState((s) => ({ ...s, view: v, reset: s.reset + 1, rotate: false, focus: 0 }))
             }
-            title={t(`${v} view`)}
+            title={v === "front" ? `${t("front view")} · ${t("Drag to pan")}` : t(`${v} view`)}
             aria-label={t(`${v} view`)}
           >
             <span>{t(["Oblique", "Front", "Side", "Back"][i])}</span>

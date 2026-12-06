@@ -43,6 +43,16 @@ assert.ok(explanation('uterus','reproductive','female').includes('uterus'));
 assert.doesNotMatch(chineseExplanation('uterus','reproductive','female'),/男性|精子/);
 assert.equal(displayName('Left ovary','zh-CN'),'左卵巢');
 
+for (const part of male.parts.filter(part => part.provenance?.source === 'HRA male v1.5')) {
+  const name = displayName(part.name, 'zh-CN');
+  assert.match(name, /^[左右]膝/, `Missing Chinese knee term: ${part.name}`);
+  let selected;
+  const [find, inspect] = atlasTools(male, concept => { selected = concept; });
+  assert.ok(find.execute({query: name}).some(match => match.id === part.id), `Knee mesh not found by name: ${name}`);
+  inspect.execute({id: part.id});
+  assert.deepEqual(selected.elements, [part.id]);
+}
+
 for (const query of ['子宫','卵巢','输卵管','乳腺']) {
   let selected;
   const [find,inspect] = atlasTools(female,concept => { selected = concept; });

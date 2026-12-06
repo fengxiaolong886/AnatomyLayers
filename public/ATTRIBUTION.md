@@ -15,6 +15,16 @@ Source OBJ comments mention an older CC BY-SA 2.1 Japan license. The official cu
 
 BodyParts3D represents an adult male reference anatomy based on TARO MRI and anatomical illustration refinements. It is not a complete model of every possible human anatomical structure or variation. This interface is educational and is not a clinical tool.
 
+## Male knee supplement
+
+The 14 supplemental knee meshes are adapted from the Human Reference Atlas / HuBMAP **3D Reference Organ Set for United, Male v1.5**, based on the Visible Human Male of the U.S. National Library of Medicine.
+
+- Reference: [Human Reference Atlas on NIH 3D, 3DPX-021022](https://3d.nih.gov/entries/3DPX-021022)
+- [Original v1.5 GLB](https://cdn.humanatlas.io/digital-objects/ref-organ/united-male/v1.5/assets/3d-vh-m-united.glb)
+- License: [HRA 3D Reference Object Library](https://humanatlas.io/3d-reference-library), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Each knee contributes six separate ligament meshes and one mesh containing its menisci. The source triangles are retained. Each knee uses a separate similarity transform estimated against the existing femur, tibia, fibula and patella near the joint. Symmetric vertex-to-nearest-vertex RMS distances for these fitting surfaces are approximately 7.8 mm per knee. These are registration error estimates for the bone samples, not validated errors for the new soft tissue. Placement of the new meshes is approximate. The source node for each mesh, transforms and input geometry digest are recorded in `models/atlas.json`. The original BodyParts3D chunks are unchanged.
+
 ## Female source anatomy
 
 Female source anatomy: Kristen Browne and Heidi Schlehlein, Human Reference Atlas / HuBMAP, *3D Reference Organ Set for Female v1.5* (2023). CC BY 4.0. The current female study model contains selected adapted meshes from this set, combined with adapted BodyParts3D geometry.

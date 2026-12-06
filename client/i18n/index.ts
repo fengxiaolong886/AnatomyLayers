@@ -89,6 +89,8 @@ export const UI_ZH: Record<string, string> = {
   "{parts} individual meshes and {concepts} named concepts in the current model.": "当前模型包含 {parts} 个独立网格和 {concepts} 个具名概念。",
   "Derived from BodyParts3D and HRA female anatomy. Proportions and placement are estimated and have not been independently reviewed.": "基于 BodyParts3D 与 HRA 女性解剖数据改编。比例和器官位置为估算，尚未经过独立专业审校。",
   "Female model & source": "女性模型与来源",
+  "Male knee supplement": "男性膝关节补充",
+  "The male knee ligaments and menisci come from HRA. Their placement on BodyParts3D is estimated.": "男性膝关节韧带和半月板来自 HRA，在 BodyParts3D 人体模型中的位置经过估算配准。",
   "Thanks to PrejudiceNeutrino for sharing the female study model and its adaptation records.": "感谢 PrejudiceNeutrino 分享女性学习模型及完整改编记录，让女性解剖探索成为可能。",
   "Female geometry is adapted from Human Atlas Enhanced by PrejudiceNeutrino and the HRA female organ set by Kristen Browne and Heidi Schlehlein. Source IDs and adaptation records are preserved.": "女性几何模型引自 PrejudiceNeutrino 的 Human Atlas Enhanced，并使用 Kristen Browne 与 Heidi Schlehlein 的 HRA 女性器官数据集。保留源标识和改编记录。",
   Anatolume: "层知",
@@ -310,8 +312,8 @@ export const UI_ZH: Record<string, string> = {
   "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.":
     "BodyParts3D，© 生命科学数据库中心，依据 CC BY 4.0 国际许可授权。",
   "Application code: MIT. Anatomy data: CC BY 4.0.": "应用代码：MIT。解剖数据：CC BY 4.0。",
-  "Interactive human anatomy. Drag to orbit, pinch or scroll to zoom, and tap a structure to inspect it.":
-    "交互式人体解剖。拖动旋转，双指或滚轮缩放，点击结构查看详情。",
+  "Interactive human anatomy. Drag to orbit or pan in front view, pinch or scroll at the pointer to zoom, and tap a structure to inspect it.":
+    "交互式人体解剖。拖动旋转，正面视角下拖动平移。双指或在指针处滚轮缩放，点击结构查看详情。",
   "This browser could not start the 3D viewer. Please try a browser with WebGL enabled.":
     "无法启动三维查看器，请确认显卡驱动及 WebGL 支持正常。",
   "An anatomy file could not be loaded.": "无法加载解剖模型文件。",

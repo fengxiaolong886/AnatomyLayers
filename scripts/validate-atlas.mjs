@@ -5,7 +5,7 @@ import {SYSTEMS} from '../app/core/anatomy.ts';
 import {MODELS, isModelAtlas} from '../app/core/model-catalogue.ts';
 
 const base = new URL('../public/', import.meta.url);
-const expected = {male:{parts:2234, concepts:3432}, female:{parts:2245, concepts:4248}};
+const expected = {male:{parts:2248, concepts:3446}, female:{parts:2245, concepts:4248}};
 assert.ok(!process.argv[2] || Object.values(MODELS).some(config => config.manifest.endsWith('/'+process.argv[2])), 'Unknown model manifest');
 for (const [model, config] of Object.entries(MODELS)) {
   if (process.argv[2] && !config.manifest.endsWith('/'+process.argv[2])) continue;
@@ -50,6 +50,15 @@ for (const [model, config] of Object.entries(MODELS)) {
   for (const concept of atlas.concepts) {
     assert.ok(concept.elements.length);
     for (const id of concept.elements) assert.ok(ids.has(id), `${concept.id}: missing ${id}`);
+  }
+  if (model === 'male') {
+    const kneeParts = atlas.parts.filter(part => part.provenance?.source === 'HRA male v1.5');
+    assert.equal(kneeParts.length, 14, 'Both knees include six ligaments and a meniscus mesh');
+    for (const part of kneeParts) {
+      assert.equal(part.system, 'connective');
+      assert.deepEqual(atlas.concepts.find(concept => concept.id === part.conceptId)?.elements, [part.id]);
+      assert.ok(part.provenance.sourceId && part.provenance.adaptation);
+    }
   }
   assert.equal(triangles, atlas.triangles);
   console.log(`${model}: verified ${ids.size} meshes, ${atlas.concepts.length} concept mappings, ${triangles.toLocaleString()} triangles and every compressed buffer.`);

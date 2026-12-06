@@ -107,6 +107,11 @@ export default function About({ locale, open, onOpenChange, updater, privacyMode
             <a className="credit-text-link" href="https://github.com/isunky/Anatolume/blob/main/public/ATTRIBUTION.md" target="_blank" rel="noreferrer">{t("Full attribution & adaptations")}<ArrowUpRight size={13} /></a>
           </div>
           <div className="credit-card">
+            <div className="credit-card-heading"><span className="credits-kicker">{t("Male knee supplement")}</span><span className="credit-license">{"CC BY 4.0"}</span></div>
+            <a className="credit-project" href="https://3d.nih.gov/entries/3DPX-021022" target="_blank" rel="noreferrer"><strong>{"Human Reference Atlas / HuBMAP"}</strong><ArrowUpRight size={15} /></a>
+            <p>{t("The male knee ligaments and menisci come from HRA. Their placement on BodyParts3D is estimated.")}</p>
+          </div>
+          <div className="credit-card">
             <div className="credit-card-heading"><span className="credits-kicker">{t("Female model & source")}</span><span className="credit-license">{"CC BY 4.0"}</span></div>
             <a className="credit-project" href="https://github.com/PrejudiceNeutrino/human-atlas-enhanced" target="_blank" rel="noreferrer"><strong>{"Human Atlas Enhanced"}</strong><ArrowUpRight size={15} /></a>
             <p>{t("Thanks to PrejudiceNeutrino for sharing the female study model and its adaptation records.")}</p>

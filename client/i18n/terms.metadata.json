@@ -2,12 +2,12 @@
   "status": "draft",
   "source": "BodyParts3D 4.0 and HRA female study model English names",
   "method": "Offline anatomical stem dictionary, reviewed compound terms, and qualifier-preserving composition.",
-  "entries": 5172,
+  "entries": 5184,
   "models": [
     {
       "sex": "male",
-      "parts": 2234,
-      "concepts": 3432
+      "parts": 2248,
+      "concepts": 3446
     },
     {
       "sex": "female",

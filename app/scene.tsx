@@ -15,6 +15,9 @@ import { PointerTap } from "./core/pointer-tap";
 import { isPartVisible } from "./core/privacy-mode";
 import { SYSTEMS, type Atlas, type SceneState } from "./core/anatomy";
 import { displayName, text, type Locale } from "../client/i18n";
+
+const sceneInstructions = "Interactive human anatomy. Drag to orbit or pan in front view, pinch or scroll at the pointer to zoom, and tap a structure to inspect it.";
+
 interface Props {
   atlas: Atlas;
   state: SceneState;
@@ -45,7 +48,7 @@ export default function AnatomyScene({
     canvas?.setAttribute(
       "aria-label",
       text(
-        "Interactive human anatomy. Drag to orbit, pinch or scroll to zoom, and tap a structure to inspect it.",
+        sceneInstructions,
         locale,
       ),
     );
@@ -97,7 +100,7 @@ export default function AnatomyScene({
     renderer.domElement.setAttribute(
       "aria-label",
       text(
-        "Interactive human anatomy. Drag to orbit, pinch or scroll to zoom, and tap a structure to inspect it.",
+        sceneInstructions,
         language.current,
       ),
     );
@@ -120,6 +123,7 @@ export default function AnatomyScene({
     controls.target.set(0, 0.85, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.085;
+    controls.zoomToCursor = true;
     controls.minDistance = 0.07;
     controls.maxDistance = 40;
     controls.maxPolarAngle = Math.PI * 0.96;
@@ -822,9 +826,10 @@ export default function AnatomyScene({
         }
         lastSelectionFrame = selectionFrameKey;
       }
-      controls.enableRotate = amount < 0.8;
-      controls.mouseButtons.LEFT = amount < 0.8 ? T.MOUSE.ROTATE : T.MOUSE.PAN;
-      controls.touches.ONE = amount < 0.8 ? T.TOUCH.ROTATE : T.TOUCH.PAN;
+      const panOnDrag = amount >= 0.8 || (s.view === "front" && !s.rotate);
+      controls.enableRotate = !panOnDrag;
+      controls.mouseButtons.LEFT = panOnDrag ? T.MOUSE.PAN : T.MOUSE.ROTATE;
+      controls.touches.ONE = panOnDrag ? T.TOUCH.PAN : T.TOUCH.ROTATE;
       const baseVisible = s.showBase !== false && amount < 0.5 && !s.isolate;
       if (platform.visible !== baseVisible) dirty = true;
       ground.visible =

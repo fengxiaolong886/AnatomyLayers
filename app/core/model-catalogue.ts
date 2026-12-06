@@ -3,7 +3,7 @@ import { DEFAULT_VISIBLE, type Atlas, type SystemId } from "./anatomy.ts";
 export type ModelId = "male" | "female";
 export const MODEL_STORAGE_KEY = "anatolume.model";
 export const MODELS = {
-  male: { manifest: "/models/atlas.json", source: "BodyParts3D", experimental: false },
+  male: { manifest: "/models/atlas.json", source: "BodyParts3D + HRA", experimental: false },
   female: { manifest: "/models/atlas-female.json", source: "BodyParts3D + HRA", experimental: true },
 } as const;
 

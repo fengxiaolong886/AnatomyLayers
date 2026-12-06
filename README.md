@@ -177,7 +177,7 @@ Systems are arranged compactly while preserving internal relationships; move the
 
 | 模型 | 独立网格 | 系统／图层 | 具名概念 |
 | --- | ---: | ---: | ---: |
-| 男性参考模型 | 2,234 | 15 | 3,432 |
+| 男性参考模型 | 2,248 | 15 | 3,446 |
 | 女性实验性学习模型 | 2,245 | 16 | 4,248 |
 
 女性模型基于 BodyParts3D 与 HRA 数据，经 Human Atlas Enhanced 改编；比例和位置为估算，尚未经独立解剖审校。范围与来源见 [女性模型指南](docs/FEMALE_MODEL.md)。
@@ -195,7 +195,7 @@ Systems are arranged compactly while preserving internal relationships; move the
 
 - 一个概念可包含多个模型零件，概念数量不等于可独立显示的网格数量。
 - 女性模型包含女性生殖器官与独立乳房组织图层，仍缺少女性外部皮肤、生殖器外表面及已验证的女性尿道／盆底替代结构。
-- 男性含 2,288,268 个三角形，压缩几何约 33 MB；女性含 2,437,148 个三角形，约 35 MB。模型处理采用每结构 0.2% 相对误差上限，女性保留上游几何、改编及校验记录。
+- 男性含 2,301,192 个三角形，压缩几何约 33 MB。左右膝各新增 6 个独立韧带和 1 个半月板网格，可单独搜索和观察，位置经过估算配准。女性含 2,437,148 个三角形，约 35 MB，保留上游几何、改编及校验记录。
 - 中文术语覆盖两套模型的 5,172 个唯一源名称，属于规则生成并补充常见词组的待审校草稿；保留英文原名与源 ID 供核对。
 - 结构说明区分具体器官解释与一般系统概述；维护方式见 [中文术语审校](client/README.md#中文术语审校)。
 
@@ -364,7 +364,7 @@ The three added languages cover the interface, system names and summaries, commo
 
 | Model | Meshes | Systems / layers | Named concepts |
 | --- | ---: | ---: | ---: |
-| Male reference | 2,234 | 15 | 3,432 |
+| Male reference | 2,248 | 15 | 3,446 |
 | Experimental female study model | 2,245 | 16 | 4,248 |
 
 The female model is adapted from BodyParts3D and HRA through Human Atlas Enhanced. Proportions and placement are estimated and have not been independently reviewed. See the [female model guide](docs/FEMALE_MODEL.md) for scope and provenance.
@@ -382,7 +382,7 @@ The female model is adapted from BodyParts3D and HRA through Human Atlas Enhance
 
 - A concept may include multiple mesh parts; concept counts do not equal independently displayed mesh counts.
 - The female model includes reproductive organs and a separate breast-tissue layer. Female external skin/genital surfaces and validated female urethra/pelvic-floor replacements are absent.
-- The male model has 2,288,268 triangles and approximately 33 MB of compressed geometry; the female model has 2,437,148 triangles and approximately 35 MB. Processing uses a 0.2% per-structure relative error bound, with upstream female geometry, adaptation and verification records retained.
+- The male model has 2,301,192 triangles and approximately 33 MB of compressed geometry. Each knee adds six independently selectable ligaments and one meniscus mesh with estimated placement. The female model has 2,437,148 triangles and approximately 35 MB, with upstream geometry, adaptation and verification records retained.
 - Chinese terminology covers 5,172 unique source names across both models. It is a rule-generated draft with common phrases added, pending review; original English names and source IDs are retained for checking.
 - Learning content distinguishes organ-specific explanations from general system descriptions. See [terminology maintenance](client/README.md#中文术语审校).
 
